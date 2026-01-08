@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>海瑞解压小键盘 - 试玩版</title>
+    <style>
+        body {
+            background-color: #f0f0f0; /* 背景颜色，可以改 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* 容器：保证图片和按钮位置不跑偏 */
+        .container {
+            position: relative;
+            width: 90vw; /* 宽度占屏幕90% */
+            max-width: 500px; /* 最大不超过500px */
+        }
+
+        /* 你的产品底图 */
+        .product-img {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* 按钮通用样式 */
+        .btn {
+            position: absolute;
+            width: 38%;  /* 按钮宽度，大概占整个图宽度的38% */
+            height: 38%; /* 按钮高度 */
+            cursor: pointer;
+            border-radius: 15px;
+            
+            /* 调试模式：暂时设为半透明红色，方便你看到按钮在哪 */
+            /* 等你确认位置对齐了，把下面这行改成 background: transparent; 就隐形了 */
+            background: transparent;
+            
+            /* 去掉点击时的蓝框 */
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.1s;
+        }
+
+        /* 按钮按下时的回弹动画 */
+        .btn:active {
+            transform: scale(0.95); /* 缩小一点点，模拟按压感 */
+            background: rgba(0, 0, 0, 0.1); /* 按下时稍微变暗 */
+        }
+
+        /* --- 按钮位置微调 (根据你的图片估算的) --- */
+        /* 左上：拌牛料 */
+        #btn1 { top: 18%; left: 9%; }
+        
+        /* 右上：长发男 */
+        #btn2 { top: 18%; right: 9%; }
+        
+        /* 左下：短发男 */
+        #btn3 { bottom: 18%; left: 9%; }
+        
+        /* 右下：奥西搞闹 */
+        #btn4 { bottom: 18%; right: 9%; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="bg.jpg" class="product-img" alt="解压键盘">
+
+        <div id="btn1" class="btn" onclick="playAudio('audio1')"></div>
+        <div id="btn2" class="btn" onclick="playAudio('audio2')"></div>
+        <div id="btn3" class="btn" onclick="playAudio('audio3')"></div>
+        <div id="btn4" class="btn" onclick="playAudio('audio4')"></div>
+    </div>
+
+    <audio id="audio1" src="1.wav"></audio>
+    <audio id="audio2" src="2.wav"></audio>
+    <audio id="audio3" src="3.wav"></audio>
+    <audio id="audio4" src="4.wav"></audio>
+
+    <script>
+        function playAudio(id) {
+            var audio = document.getElementById(id);
+            // 每次点击重置进度，这样可以快速连续点击（鬼畜效果）
+            audio.currentTime = 0; 
+            audio.play();
+        }
+    </script>
+</body>
+</html>
